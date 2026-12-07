@@ -244,6 +244,10 @@ def _hmdb_records(
 
     Each element is cleared after it has been processed, together with the
     ones before it, as the metabolites XML is too large to keep in memory.
+    Clearing is much slower while a variable still refers to an element
+    inside the record, e.g. 25 s instead of 3 s for the pathways of 1000
+    proteins, hence the functions below release their loop variables
+    before asking for the next record.
     """
 
     xml_name = f'hmdb_{dataset}.xml'
@@ -548,6 +552,9 @@ def hmdb_metabolite_pathway(
                 kegg_map_id = _hmdb_text(pathway, 'kegg_map_id'),
             )
 
+        # see `_hmdb_records`
+        pathway = None
+
 
 def hmdb_metabolite_disease(
         status: Optional[Union[str, set]] = None,
@@ -585,6 +592,9 @@ def hmdb_metabolite_disease(
                 pubmed_ids = pubmeds,
                 reference_texts = texts,
             )
+
+        # see `_hmdb_records`
+        disease = None
 
 
 def hmdb_concentrations(
@@ -675,6 +685,9 @@ def hmdb_concentrations(
                     pubmed_ids = pubmeds,
                 )
 
+        # see `_hmdb_records`
+        conc = None
+
 
 def _hmdb_ontology(
         hmdb_id: str,
@@ -744,6 +757,9 @@ def hmdb_metabolite_ontology(
 
             yield from _hmdb_ontology(hmdb_id, root)
 
+        # see `_hmdb_records`
+        root = None
+
 
 def hmdb_experimental_properties(
         status: Optional[Union[str, set]] = None,
@@ -787,6 +803,9 @@ def hmdb_experimental_properties(
                 value = _hmdb_text(prop, 'value'),
                 source = _hmdb_text(prop, 'source'),
             )
+
+        # see `_hmdb_records`
+        prop = None
 
 
 def hmdb_proteins() -> Generator[tuple, None, None]:
@@ -832,6 +851,9 @@ def hmdb_protein_pathway() -> Generator[tuple, None, None]:
                 smpdb_id = _hmdb_text(pathway, 'smpdb_id'),
                 kegg_map_id = _hmdb_text(pathway, 'kegg_map_id'),
             )
+
+        # see `_hmdb_records`
+        pathway = None
 
 
 def _hmdb_pair_protein(elem: etree._Element) -> dict:
@@ -909,6 +931,9 @@ def hmdb_metabolite_protein(
             if hmdb_id and pubmed and pubmed.isdigit():
 
                 pubmeds[(hmdb_id, protein_id)].add(pubmed)
+
+        # see `_hmdb_records`
+        metabolite = ref = None
 
     for record in _hmdb_metabolite_records(status):
 
