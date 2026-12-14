@@ -22,6 +22,7 @@ from __future__ import annotations
 from typing import Generator, Literal
 
 import collections
+import csv
 import pandas as pd
 
 import pypath.resources.urls as urls
@@ -77,6 +78,7 @@ def _compath_mappings(
         c = curl.Curl(file_url, large = True)
 
         if c.result is None:
+<<<<<<< Updated upstream
             continue
 
         lines = list(c.result)
@@ -92,6 +94,27 @@ def _compath_mappings(
 
             src_res = 'kegg' if src_res == 'kegg.pathway' else src_res
             tgt_res = 'kegg' if tgt_res == 'kegg.pathway' else tgt_res
+=======
+            raise RuntimeError(
+                f'Failed to download Compath mapping file: {file_url}'
+            )
+
+        rows = csv.reader(c.result)
+        next(rows)  # skip header
+
+        for row in rows:
+
+            if len(row) < 7:
+                continue
+
+            src_res, src_id, src_name, relation, tgt_res, tgt_id, tgt_name = row[:7]
+
+            src_res = 'kegg' if src_res == 'kegg.pathway' else src_res
+            tgt_res = 'kegg' if tgt_res == 'kegg.pathway' else tgt_res
+
+            src_id = src_id.removeprefix('path:')
+            tgt_id = tgt_id.removeprefix('path:')
+>>>>>>> Stashed changes
 
             if (
                 (source_db is None or src_res == source_db) and
@@ -106,4 +129,8 @@ def _compath_mappings(
                     pathway2 = tgt_name,
                     pathway_id_2 = tgt_id,
                     target_db = tgt_res,
+<<<<<<< Updated upstream
                 )
+=======
+                )
+>>>>>>> Stashed changes
