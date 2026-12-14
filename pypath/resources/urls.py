@@ -631,6 +631,7 @@ urls = {
     'pubmed-eutils': {
         'label': 'Retrieving summary of PubMed records',
         'url': 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi',
+        'esearch': 'https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&retmode=json&term=%s[doi]',
         'conv': (
             'https://www.ncbi.nlm.nih.gov/pmc/utils/idconv/'
             'v1.0/?ids=%s&format=json'
@@ -1784,6 +1785,14 @@ urls = {
             'contents/versions',
         'url': 'https://raw.githubusercontent.com/ElhabashyLab/ISDB/'
             'main/versions/ISDB_%s.tsv.gz',
+    },
+    'disbiome': {
+        'label': 'Disbiome host-microbiome interaction database',
+        'url': 'https://disbiome.ugent.be:8080/',
+        'experiment': 'https://disbiome.ugent.be:8080/experiment',
+        'publication': 'https://disbiome.ugent.be:8080/publication',
+        'organism': 'https://disbiome.ugent.be:8080/organism',
+        'host': 'https://disbiome.ugent.be:8080/host',
     },
 }
 
