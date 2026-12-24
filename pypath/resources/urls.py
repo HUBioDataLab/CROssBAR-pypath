@@ -1790,6 +1790,12 @@ urls = {
         'url': 'https://raw.githubusercontent.com/ElhabashyLab/ISDB/'
             'main/versions/ISDB_%s.tsv.gz',
     },
+    'vmh': {
+        'label': 'Virtual Metabolic Human: human and gut microbial '
+            'metabolism, linked to diseases and nutrition',
+        'api': 'https://www.vmh.life/api/public/%s',
+        'sparql': 'https://www.vmh.life/api/public/sparql',
+    },
 }
 
 
