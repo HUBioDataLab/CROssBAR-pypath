@@ -1790,6 +1790,14 @@ urls = {
         'url': 'https://raw.githubusercontent.com/ElhabashyLab/ISDB/'
             'main/versions/ISDB_%s.tsv.gz',
     },
+    'vmh': {
+        'label': 'Virtual Metabolic Human (VMH) public API',
+        'api': 'https://www.vmh.life/api/public',
+        'openapi': 'https://www.vmh.life/api/docs/openapi.yaml',
+        'mim2gene': (
+            'https://ftp.ncbi.nlm.nih.gov/gene/DATA/mim2gene_medgen'
+        ),
+    },
 }
 
 
